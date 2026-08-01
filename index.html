@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Management System</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Assignment 10</p>
+          <h1>Student Management System & Results Activity Center</h1>
+          <p>
+            Add students, calculate marks, and view a detailed academic result card in one place.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="openModalBtn" class="btn btn-primary">Add Student</button>
+          <button id="quickAddBtn" class="btn btn-secondary">Quick Add (Prompt)</button>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <section class="summary-grid" aria-label="Performance overview">
+          <article class="summary-card">
+            <span class="summary-label">Students Enrolled</span>
+            <strong id="studentCount">0</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Pass Rate</span>
+            <strong id="passRate">0%</strong>
+          </article>
+          <article class="summary-card">
+            <span class="summary-label">Average Score</span>
+            <strong id="averageScore">0%</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel">
+            <div class="panel-header">
+              <div>
+                <h2>Student Records</h2>
+                <p>All added students appear here with a quick overview.</p>
+              </div>
+            </div>
+            <div id="studentList" class="student-list"></div>
+          </article>
+
+          <article class="panel result-panel">
+            <div class="panel-header">
+              <div>
+                <h2>Result Card</h2>
+                <p>Detailed marks breakdown and performance outcome.</p>
+              </div>
+            </div>
+            <div id="resultCard" class="result-card empty-state">
+              <p>No student selected yet. Add a student to view a result card.</p>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <div id="studentModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-header">
+          <h3 id="modalTitle">Add a New Student</h3>
+          <button id="closeModalBtn" class="icon-btn" aria-label="Close modal">×</button>
+        </div>
+
+        <form id="studentForm" class="student-form">
+          <label class="field">
+            <span>Student Name</span>
+            <input id="studentName" name="studentName" type="text" required />
+          </label>
+
+          <label class="field">
+            <span>Mathematics</span>
+            <input id="maths" name="maths" type="number" min="0" max="100" required />
+          </label>
+
+          <label class="field">
+            <span>Science</span>
+            <input id="science" name="science" type="number" min="0" max="100" required />
+          </label>
+
+          <label class="field">
+            <span>English</span>
+            <input id="english" name="english" type="number" min="0" max="100" required />
+          </label>
+
+          <div class="form-actions">
+            <button type="button" id="cancelModalBtn" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Result</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="/script.js"></script>
+  </body>
+</html>
